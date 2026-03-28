@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pergunta muito importante...</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #354a21;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      text-align: center;
+      width: 100%;
+      max-width: 800px;
+      height: 500px;
+      background: #ffe4c4;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h1, p {
+      margin-bottom: 20px;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      display: block; 
+      margin: 0 auto 20px;         
+      height: auto;
+    }
+
+    .gif-grande {
+        width: 350px;
+    }
+
+    .gif-semi {
+        width: 400px;
+        margin-top: 30px;
+    }
+
+    button {
+      background-color: #4b382a;
+      color: #f1e9d2;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+      display: inline-block;
+      box-shadow: 5px;
+    }
+
+    button:hover {
+      background-color: #402f1d;
+      transform: scale(1.03);
+    }
+
+    .buttons-page2 {
+      margin-top: 80px;
+    }
+
+    .buttons-page3 {
+      margin-top: 80px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Página 1 -->
+    <div id="page1">
+      <h1>Olá, meu amor!</h1>
+      <p>Tenho uma pergunta muito importante para te fazer...<br>
+      Mas primeiro, promete que vais responder com sinceridade!</p>
+      <img class="gif-semi" src="https://media.giphy.com/media/gitdNOfXczQxBZjqd4/giphy.gif?cid=790b76119673e7a5db02cc9fac895820e7bfb962a6b491d3&ep=v1_user_favorites&rid=giphy.gif&ct=s" alt="GIF">
+      <br>
+      <button onclick="nextPage(2)">Pinky!</button>
+    </div>
+
+    <!-- Página 2 -->
+    <div id="page2" class="hidden">
+  <h1>De qual destas opções mais gostas?</h1>
+
+  <img class="gif-semi" src="https://media.giphy.com/media/ifYd4sfkeoa4iGv2Fk/giphy.gif" alt="GIF">
+
+  <div class="buttons-page2">
+    <button onclick="wrongAnswer()">Beber uma jola</button>
+    <button onclick="wrongAnswer()">Almoçar na cantina</button>
+    <button onclick="nextPage(3)">De mim (ihih)</button>
+  </div>
+</div>
+
+    <!-- Página 3 -->
+    <div id="page3" class="hidden">
+      <h1>Resposta certa!</h1>
+      <p>Como confirmei que gostas muito de mim e tal, tenho uma coisa para te perguntar! (a verdadeira pergunta)</p>
+      <img src="https://media.tenor.com/07oyG_DHsmEAAAAi/snoopy-peep.gif" alt="GIF">
+    <div class="buttons-page3">
+      <button onclick="nextPage(5)">'o' ???</button>
+    </div>
+  </div>
+
+    <!-- Página 4 -->
+    <div id="page4" class="hidden">
+      <h1>Hey, really???</h1>
+      <p>Essa, claramente, não é a resposta certa... tenta outra vez!</p>
+      <img class="gif-semi" src="https://media.giphy.com/media/QXJAL2J7ZmqygvOSUI/giphy.gif?cid=790b7611ca4e1899ba2bc1aaad44fbae9b0e53b6fc578f9b&ep=v1_user_favorites&rid=giphy.gif&ct=s" alt="GIF">
+      <br>
+      <button onclick="nextPage(2)">Voltar a tentar (e, hopefully, escolher melhor)</button>
+    </div>
+
+    <!-- Página 5 -->
+    <div id="page5" class="hidden">
+      <h1>Já que fui o teu Patrick, acho que agora faz sentido perguntar:</h1>
+      <p>Queres ser o meu ovinho da páscoa?</p>
+      <img src="https://media1.tenor.com/m/femuDE5n3ykAAAAC/merry-easter-snoopy.gif" alt="GIF" style="width:30%;">
+      <br>
+
+      <!-- container com posição relativa para os botões -->
+      <div id="buttonsContainer" style="
+          position: relative;
+          width: 300px;
+          height: 80px;
+          margin: 0 auto;
+          margin-top: 20px;
+      ">
+        <button id="yesButton" onclick="nextPage(6)" 
+          style="position: absolute; left: 40px; top: 0px;">
+          Sim!
+        </button>
+
+        <button id="noButton" style="
+          position: absolute;
+          left: 160px; /* ajusta este valor para afastar mais ou menos */
+          top: 0px;
+          transition: all 0.2s ease;
+        ">
+          Não...
+        </button>
+      </div>
+    </div>
+
+    <!-- Página 6 -->
+    <div id="page6" class="hidden">
+      <h1>Ótima escolha if u ask me!</h1>
+      <p>Gosto muito muito de ti piki!</p>
+      <img class="gif-grande" src="https://media.giphy.com/media/NxgjDYxluo0sRjHw80/giphy.gif?cid=790b7611ca4e1899ba2bc1aaad44fbae9b0e53b6fc578f9b&ep=v1_user_favorites&rid=giphy.gif&ct=s" alt="GIF">
+      <br>
+    </div>
+
+  </div>
+
+  <script>
+    // Função para mudar de página
+    function nextPage(pageNumber) {
+      document.querySelectorAll('.container > div').forEach(div => div.classList.add('hidden'));
+      document.getElementById('page' + pageNumber).classList.remove('hidden');
+    }
+
+    // Função para resposta errada
+    function wrongAnswer() {
+      nextPage(4);
+    }
+
+    // Botão "Não"
+const noButton = document.getElementById('noButton');
+const buttonsContainer = document.getElementById('buttonsContainer');
+
+buttonsContainer.addEventListener('mousemove', (event) => {
+  const rect = buttonsContainer.getBoundingClientRect();
+  const mouseX = event.clientX - rect.left;
+  const mouseY = event.clientY - rect.top;
+
+  const buttonX = noButton.offsetLeft + noButton.offsetWidth / 2;
+  const buttonY = noButton.offsetTop + noButton.offsetHeight / 2;
+
+  const dx = buttonX - mouseX;
+  const dy = buttonY - mouseY;
+  const distance = Math.sqrt(dx * dx + dy * dy);
+
+  const minDistance = 200; //valor de fuga do não
+
+  if (distance < minDistance) {
+    const angle = Math.atan2(dy, dx);
+    const moveX = Math.cos(angle) * (minDistance - distance);
+    const moveY = Math.sin(angle) * (minDistance - distance);
+
+    let newX = noButton.offsetLeft + moveX;
+    let newY = noButton.offsetTop + moveY;
+
+    //limites do container
+    newX = Math.min(Math.max(0, newX), rect.width - noButton.offsetWidth);
+    newY = Math.min(Math.max(0, newY), rect.height - noButton.offsetHeight);
+
+    noButton.style.left = `${newX}px`;
+    noButton.style.top = `${newY}px`;
+  }
+});
+
+  </script>
+</body>
+</html>
